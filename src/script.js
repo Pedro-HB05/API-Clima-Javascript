@@ -4,8 +4,8 @@ document.querySelector('#search').addEventListener('submit', async (event) => {
     const cityName = document.querySelector('#city_name').value;
 
     if (!cityName){
-        document.querySelector("#weather").classList.remove('show');
-        return showAlert('Você precisa digitar uma cidade...');
+        clearInfo();
+        return showWarning('Você precisa digitar uma cidade...');
     }
 
     const apiKey = '7713733fa6a0bb4c5eeb5df218350ea2';
@@ -28,27 +28,43 @@ document.querySelector('#search').addEventListener('submit', async (event) => {
         });
 
     } else {
-        document.querySelector("#weather").classList.remove('show');
-        showAlert('Não foi possível localizar...');
+        clearInfo();
+        showWarning('Não foi possível localizar...');
     }
 
 });
 
-function showInfo(json){
-    showAlert('');
+
+function showInfo(obj){
+    showWarning('');
 
     document.querySelector("#weather").classList.add('show');
 
-    document.querySelector('#title').innerHTML = `${json.city}, ${json.country}`;
-    document.querySelector('#temp_value').innerHTML = `${json.temp.toFixed(1).toString().replace('.',',')} <sup>C°</sup>`;
-    document.querySelector('#temp_description').innerHTML = `${json.description}`;
-    document.querySelector('#temp_img').setAttribute('src', `https://openweathermap.org/img/wn/${json.tempIcon}@2x.png`);
-    document.querySelector('#temp_max').innerHTML = `${json.tempMax.toFixed(1).toString().replace('.', ',')} <sup>C°</sup>`;
-    document.querySelector('#temp_min').innerHTML = `${json.tempMin.toFixed(1).toString().replace('.', ',')} <sup>C°</sup>`;
-    document.querySelector('#humidity').innerHTML = `${json.humidity}%`;
-    document.querySelector('#wind').innerHTML = `${json.windSpeed.toFixed(1)} km/h`;
+    document.querySelector('#title').innerHTML = `${obj.city}, ${obj.country}`;
+    document.querySelector('#temp_value').innerHTML = `${obj.temp.toFixed(1).toString().replace('.',',')} <sup>C°</sup>`;
+    document.querySelector('#temp_description').innerHTML = `${obj.description}`;
+    document.querySelector('#temp_img').setAttribute('src', `https://openweathermap.org/img/wn/${obj.tempIcon}@2x.png`);
+    document.querySelector('#temp_max').innerHTML = `${obj.tempMax.toFixed(1).toString().replace('.', ',')} <sup>C°</sup>`;
+    document.querySelector('#temp_min').innerHTML = `${obj.tempMin.toFixed(1).toString().replace('.', ',')} <sup>C°</sup>`;
+    document.querySelector('#humidity').innerHTML = `${obj.humidity}%`;
+    document.querySelector('#wind').innerHTML = `${obj.windSpeed.toFixed(1)} km/h`;
 }
 
-function showAlert(msg){
+function clearInfo() {
+    document.querySelector("#weather").classList.remove("show");
+
+    document.querySelector("#title").innerHTML = "";
+    document.querySelector("#temp_value").innerHTML = "";
+    document.querySelector("#temp_description").innerHTML = "";
+    document.querySelector("#temp_img").setAttribute("src", "");
+    document.querySelector("#temp_max").innerHTML = "";
+    document.querySelector("#temp_min").innerHTML = "";
+    document.querySelector("#humidity").innerHTML = "";
+    document.querySelector("#wind").innerHTML = "";
+
+    showWarning("");
+}
+
+function showWarning(msg){
     document.querySelector('#alert').innerHTML = msg;
 }
